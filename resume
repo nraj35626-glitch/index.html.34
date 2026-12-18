@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Student Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* GOLD BACKGROUND EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #d4af37;
+    filter: blur(180px);
+    opacity: 0.12;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #66521d;
+    background: rgba(0,0,0,0.8);
+}
+
+.logo {
+    color: #d4af37;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: #d4af37;
+    text-shadow: 0 0 20px rgba(212,175,55,0.4);
+    animation: glow 2s infinite alternate;
+}
+
+.hero-content p {
+    color: #eeeeee;
+    font-size: 18px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.gold-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 35px;
+    background: linear-gradient(45deg,#a67c00,#ffe58a,#b8860b);
+    color: black;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.gold-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #d4af37;
+}
+
+/* AI ANALYZER */
+.analyzer {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#171717,#050505);
+    box-shadow: 0 0 30px rgba(212,175,55,0.15);
+    animation: slideUp 1.5s ease;
+}
+
+.robot {
+    font-size: 75px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.analyzer h2 {
+    color: #d4af37;
+    margin: 15px;
+}
+
+.analyzer p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.analyze-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #d4af37;
+    color: black;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#analysisResult {
+    margin-top: 20px;
+    color: #ffe58a;
+}
+
+/* CARDS */
+.section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #d4af37;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg,#1b1b1b,#080808);
+    padding: 35px 20px;
+    border: 1px solid #756024;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 25px rgba(212,175,55,0.3);
+    border-color: #ffe58a;
+}
+
+.card h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* PROJECT DETAILS */
+.details {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    line-height: 2;
+    color: #eee;
+    background: #111;
+    border-left: 4px solid #d4af37;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 70px;
+    padding: 30px;
+    text-align: center;
+    background: #111;
+    border-top: 1px solid #66521d;
+    color: #d4af37;
+}
+
+footer p {
+    margin: 8px;
+    color: #ddd;
+}
+
+/* ANIMATIONS */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #d4af37; }
+    to { text-shadow: 0 0 35px #ffe58a; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">ROYAL SMS</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#students">Students</a>
+        <a href="#team">Team</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>WELCOME TO STUDENT MANAGEMENT SYSTEM</h1>
+
+        <p>
+            A Smart and Modern Platform for Managing Student Records.
+            <br>
+            Designed with Intelligence, Powered by Innovation.
+        </p>
+
+        <a href="#students" class="gold-btn">EXPLORE NOW</a>
+    </div>
+</section>
+
+<!-- AI ANALYZER -->
+<section class="analyzer">
+    <div class="robot">🤖</div>
+
+    <h2>ROYAL AI ANALYZER</h2>
+
+    <p>
+        Hello! I am your Smart AI Analyzer.
+        <br>
+        I am here to make student management smarter and easier.
+    </p>
+
+    <button class="analyze-btn" onclick="analyze()">
+        ANALYZE SYSTEM
+    </button>
+
+    <div id="analysisResult">
+        System is waiting for analysis...
+    </div>
+</section>
+
+<!-- STUDENT DETAILS -->
+<section class="section" id="students">
+    <h2>STUDENT MANAGEMENT</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👨‍🎓 Student Records</h3>
+            <p>Manage and organize student information easily.</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Academic Details</h3>
+            <p>Maintain academic and educational records.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Performance</h3>
+            <p>Understand student progress and performance.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Secure System</h3>
+            <p>Keep student information organized and protected.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <h2>ABOUT OUR PROJECT</h2>
+
+    <div class="details">
+        <p>
+            Welcome to our Student Management System.
+            This project is developed to manage student information
+            efficiently and systematically.
+        </p>
+
+        <p>
+            It helps maintain student records, academic details
+            and other important information in one place.
+        </p>
+
+        <p>
+            Our goal is to make student management simple,
+            smart and user-friendly.
+        </p>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+    <h2>PROJECT DEVELOPERS</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>HARIHARAN</h3>
+            <p>Project Team Member</p>
+            <p>Contribution: Project Development</p>
+        </div>
+
+        <div class="card">
+            <h3>KANISHKAR</h3>
+            <p>Project Team Member</p>
+            <p>Contribution: Project Development</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 ROYAL STUDENT MANAGEMENT SYSTEM</p>
+    <p>Designed with ❤️ by GURU </p>
+    <p>BLACK | PREMIUM WHITE | ROYAL GOLD</p>
+</footer>
+
+<script>
+function analyze() {
+    const result = document.getElementById("analysisResult");
+
+    result.innerHTML = "⚡ Analyzing System...";
+
+    setTimeout(() => {
+        result.innerHTML =
+        "👑 SYSTEM ANALYSIS COMPLETE!<br>" +
+        "✔ Student Management Interface Active<br>" +
+        "✔ Academic Module Ready<br>" +
+        "✔ Royal AI Analyzer Online<br>" +
+        "🔥 SYSTEM STATUS: PREMIUM";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
